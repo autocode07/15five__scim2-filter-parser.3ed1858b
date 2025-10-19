@@ -80,14 +80,13 @@ class Transpiler(ast.NodeTransformer):
 
         We need to take these two snippets and AND them together.
         """
-        # visit full filter first and restructure AST
-        # ie. visit -> 'emails.type = {0}'
+        # Visit the filter node to get the full SQL condition
         full = self.visit(node)
-
-        # get second part of query
-        # ie. visit -> 'emails.value'
-        partial = self.visit(node.namespace)
-
+    
+        # The partial part is None because this function is handling the filter condition
+        # The actual attribute path will be handled by the calling visit_AttrExpr method
+        partial = None
+    
         return full, partial
 
     def visit_AttrExpr(self, node):
