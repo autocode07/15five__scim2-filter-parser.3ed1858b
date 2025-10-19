@@ -283,7 +283,8 @@ class SCIMLexer(Lexer):
         return t
 
     def error(self, t):
-        raise ValueError(f"Illegal character in filter query '{t.value[0]}'")
+        """TODO: Implement this function"""
+        pass
 
 
 def main(argv=None):

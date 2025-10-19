@@ -74,7 +74,7 @@ class AttrPath:
         return len(self.transpiler.attr_paths) > 1
 
     @property
-    def params_by_attr_paths(self) -> dict:
+    def params_by_attr_paths(self) ->dict:
         """
         Return the parameters for the given path keyed by their attr paths. Eg::
 
@@ -82,13 +82,8 @@ class AttrPath:
                ('members', 'value', None):  "2819c223-7f76-453a-919d-413861904646",
            }
         """
-        params_by_paths = {}
-        for i, path in enumerate(self):
-            param_name = string.ascii_lowercase[i]
-            param_value = self.transpiler.params.get(param_name)
-            params_by_paths[path] = param_value
-
-        return params_by_paths
+        """TODO: Implement this function"""
+        pass
 
     @property
     def first_path(self) -> tuple:

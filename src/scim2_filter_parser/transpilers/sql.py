@@ -24,8 +24,15 @@ class Transpiler(ast.NodeTransformer):
         self.attr_paths = []
 
     def transpile(self, ast) -> (str, dict):
+        """TODO: Implement this function"""
+        # Reset state for fresh transpilation
+        self.params = {}
+        self.attr_paths = []
+    
+        # Visit the AST and generate SQL
         sql = self.visit(ast)
-
+    
+        # Return the SQL string and parameters
         return sql, self.params
 
     def visit_Filter(self, node):
